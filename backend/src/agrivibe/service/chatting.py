@@ -4,7 +4,7 @@ from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.messages import AIMessage, BaseMessage
 
 from agrivibe.agents.orchestrator.memory import FarmerContext
-from agrivibe.core.guardrails import start_recording
+from agrivibe.core.guardrails import record, redact_pii, start_recording
 from agrivibe.core.tracing import Observability, run_config
 from agrivibe.models.chat import ChatResponse
 from agrivibe.service.answering import current_turn
@@ -63,6 +63,8 @@ class ChatService:
         if self.observability is not None:
             trace_id, tracer = self.observability.new_trace()
         events = start_recording()  # guardrails and tool errors append here during the run
+        if redact_pii(message) != message:  # Safety Net: counted, so the rate shows up in Langfuse
+            record("pii_redacted", "NIC or phone number hidden from the agents, answer, logs and trace")
         result = await self.orchestrator.ainvoke(
             # The empty findings clear the last question's evidence (see merge_findings).
             {"messages": [{"role": "user", "content": message}], "findings": {}},
@@ -71,14 +73,15 @@ class ChatService:
         )
         if self.observability is not None and trace_id is not None:
             self.observability.record_events(trace_id, events)
+        # Safety Net: the reply never carries a NIC or phone number, not even an echo of the farmer's own.
         return ChatResponse(
-            message=message,
+            message=redact_pii(message),
             user_id=user_id,
             thread_id=thread_id,
-            answer=result["messages"][-1].text,
+            answer=redact_pii(result["messages"][-1].text),
             tools_called=tools_called(current_turn(result["messages"])),
             requirements=result.get("requirements"),
-            findings=result.get("findings") or {},
+            findings=redact_pii(result.get("findings") or {}),
             trace_id=trace_id,
             guardrails=sorted({name for name, _ in events}),
         )
