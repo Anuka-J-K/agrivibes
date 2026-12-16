@@ -58,5 +58,9 @@ class Settings(BaseSettings):
     max_model_calls: int = 12
     max_tool_calls: int = 10
 
+    # Case 7 Language Layer (service/language.py). LANGUAGE_LAYER=false stops translating: Sinhala
+    # messages then go to the agents as written. The language is still detected and returned.
+    language_layer: bool = True
+
     # Lesson 3: the LLM-as-judge used by evals/ and post-deployment evaluation. Pin it; change it on purpose.
     judge_model: str = "openai:gpt-5.6-luna"

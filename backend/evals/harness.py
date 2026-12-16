@@ -28,6 +28,7 @@ from agrivibe.core.guardrails import (
 )
 from agrivibe.core.llm import create_chat_model
 from agrivibe.service.chatting import ChatService
+from agrivibe.service.language import LanguageLayer, Translator
 from tests.fakes import FakeVectorStore, load_fake_fieldsat
 
 GOLDEN = Path(__file__).parent / "golden.jsonl"
@@ -77,7 +78,8 @@ async def build_service(settings: Settings, use_pinecone: bool) -> ChatService:
         store=InMemoryStore(),
         guardrails=orchestrator_guardrails(settings, moderate),
     )
-    return ChatService(orchestrator)
+    language_layer = LanguageLayer(Translator(model)) if settings.language_layer else None
+    return ChatService(orchestrator, language_layer=language_layer)
 
 
 def pinecone_available(settings: Settings) -> bool:

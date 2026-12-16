@@ -41,6 +41,10 @@ class ChatResponse(BaseModel):
     user_id: str
     thread_id: str = Field(description="The conversation this reply belongs to. Send it back to continue.")
     answer: str
+    language: str = Field(
+        default="en",
+        description='The language of the farmer\'s message (Case 7): "si" for Sinhala, "en" for English. English when unsure.',
+    )
     tools_called: list[str] = Field(
         description="Every tool the orchestrator called for this message, in order. The specialists are the ask_* tools."
     )
