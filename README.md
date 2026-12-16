@@ -9,8 +9,6 @@ Live demo: http://32.237.97.179:7860 · Design: [docs/extension.md](docs/extensi
 
 🎬 **Demo video (6:52):** https://drive.google.com/file/d/1OqbhK_igBAFezF2AIErVH8X45mvDLIc_/view?usp=sharing
 
-_Note: Sorry for the poor audio quality in parts of the recording._
-
 ## Requirements
 
 - Python 3.12 and [uv](https://docs.astral.sh/uv/)
