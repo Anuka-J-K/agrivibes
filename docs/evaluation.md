@@ -2,6 +2,8 @@
 
 How we know the Safety Net (Case 3) and the Language Layer (Case 7) work: automated tests, the golden-set eval runner and CI gate, and a manual evaluation on the deployed system.
 
+Demo video of the deployed system: https://drive.google.com/file/d/1OqbhK_igBAFezF2AIErVH8X45mvDLIc_/view?usp=sharing
+
 ## 1. Automated tests
 
 `cd backend && uv run pytest -q` → **88 passed** (all offline, with fakes for OpenAI, Pinecone and FieldSat).

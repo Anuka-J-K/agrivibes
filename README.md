@@ -7,6 +7,8 @@ A multi-agent advisory assistant for Sri Lankan paddy farmers, extended with two
 
 Live demo: http://32.237.97.179:7860 · Design: [docs/extension.md](docs/extension.md) · Architecture: [docs/architecture.md](docs/architecture.md) · Deployment: [docs/deployment.md](docs/deployment.md) · Evaluation: [docs/evaluation.md](docs/evaluation.md)
 
+🎬 **Demo video (6:52):** https://drive.google.com/file/d/1OqbhK_igBAFezF2AIErVH8X45mvDLIc_/view?usp=sharing
+
 ## Requirements
 
 - Python 3.12 and [uv](https://docs.astral.sh/uv/)
